@@ -1106,7 +1106,7 @@ function drawWheel(){const[x,w]=dprC(wh);x.clearRect(0,0,w,w);x.translate(w/2,w/
 holdB($('bGo'),()=>GAS=1,()=>GAS=0);holdB($('bRev'),()=>GAS=-1,()=>GAS=0);
 holdB($('act'),()=>{if(!J()&&!me.in&&openLand(me.x,me.z)&&TOOL!=='ham'&&TOOL!=='loc')startFree();if(TOOL==='ham'){HOLD=true;return;}if(!J()){toast('No job yet. The phone will ring.');return;}HOLD=HOLDT.includes(TOOL);if(!HOLD)press();else if(!site()&&!me.in){toast(J().free?'Walk back out to the open land.':`The job is at ${addr(J())}.`);HOLD=false;}},()=>{HOLD=false;loop('aug',0);});
 const HOLDT=['dig','lay','glue','fill','ham'];
-$('bSec').onclick=()=>{audio();secondary();};$('bIn').onclick=()=>{audio();getIn();};$('bOut').onclick=getOut;$('bYard').onclick=()=>{shopT=null;shop();};
+$('bSec').onclick=()=>{audio();secondary();};$('bIn').onclick=()=>{audio();getIn();};$('bOut').onclick=getOut;$('bYard').onclick=()=>{/* PURPLE EDIT */shop();};
 $('bSec2').onclick=()=>{audio();third();};
 const VW_=[[17,.3],[.1,.06],[78,1.25]],VT=[[36,.3],[.1,.02],[150,1.15]];let vi=0;const view=()=>{vi=(vi+1)%3;const c=cam(),v=(me.in?VT:VW_)[vi];c.dist=v[0];c.pitch=v[1];if(me.in)camT.yaw=0;};$('bView').onclick=$('bView2').onclick=view;
 const PT_=new Map();let pin0=null,tap=null,lastTap=0;
